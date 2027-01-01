@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-background text-on-surface font-sans text-body-md antialiased; }
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  line-height: 1 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-label-lg transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-primary-container text-on-primary shadow-sm hover:bg-primary hover:shadow-md; }
+  .btn-ghost { @apply btn bg-surface-container-lowest text-on-surface shadow-card hover:bg-surface-container-low; }
+  .btn-danger { @apply btn bg-error text-on-error hover:opacity-90; }
+  .input { @apply w-full rounded-xl border border-outline-variant/60 bg-surface-container-lowest px-3.5 py-2.5 text-body-md outline-none transition placeholder:text-outline focus:border-secondary focus:ring-4 focus:ring-secondary-container/60; }
+  .label { @apply mb-1 block text-label-md text-on-surface-variant; }
+  .card { @apply rounded-xl bg-surface-container-lowest shadow-card; }
+}

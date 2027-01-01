@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0b1f17;
+    color: #15201b;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply font-sans antialiased selection:bg-clay selection:text-parchment;
+    overflow-x: clip;
+    background-color: #0b1f17;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  line-height: 1 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.icon-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .display-title {
+    @apply font-serif tracking-[-0.025em] leading-[1.03];
+  }
+
+  .editorial-kicker {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .editorial-rule {
+    @apply h-px w-full bg-current opacity-15;
+  }
+
+  .cta-magnetic {
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 active:scale-[0.98];
+  }
+}
+
+/* Grain halus ala film analog 35mm untuk tekstur organik di seluruh kanvas */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shimmer untuk loading state produk & artikel */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton-warm {
+  position: relative;
+  overflow: hidden;
+  background: rgba(232, 223, 207, 0.35);
+}
+.skeleton-warm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(250, 247, 241, 0.45), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-warm::after {
+    animation: none;
+  }
+}

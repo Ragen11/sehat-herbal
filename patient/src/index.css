@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-background text-on-surface font-sans text-body-md antialiased; }
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  line-height: 1 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-label-lg transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-primary-container text-on-primary shadow-sm hover:bg-primary hover:shadow-md; }
+  .btn-ghost { @apply btn bg-surface-container-lowest text-on-surface shadow-card hover:bg-surface-container-low; }
+  .btn-danger { @apply btn bg-error text-on-error hover:opacity-90; }
+  .input { @apply w-full rounded-xl border border-outline-variant/60 bg-surface-container-lowest px-3.5 py-2.5 text-body-md outline-none transition placeholder:text-outline focus:border-secondary focus:ring-4 focus:ring-secondary-container/60; }
+  .label { @apply mb-1 block text-label-md text-on-surface-variant; }
+  .card { @apply rounded-xl bg-surface-container-lowest shadow-card; }
+}
+
+/* ---- Animasi ringan agar tampilan lebih hidup ---- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+.animate-fade-up { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) both; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-ping-soft { animation: ping-soft 1.8s ease-out infinite; }
+.skeleton { position: relative; overflow: hidden; border-radius: 0.75rem; background: #eae3d6; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shimmer 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-float, .animate-ping-soft, .skeleton::after { animation: none; }
+}
